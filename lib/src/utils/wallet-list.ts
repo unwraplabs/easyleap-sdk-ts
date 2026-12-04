@@ -43,8 +43,8 @@ const braavosDappLink = () =>
 /**
  * Wallets the dialog offers even when they aren't installed, in display order. Links come from
  * @starknet-io/get-starknet-wallets (Ready, Braavos, MetaMask, OKX, Keplr; 6.1.1 for Bramble) and
- * starknetkit@3.4.3 (Xverse). Bitget has no published entry, so it links to a Chrome Web Store
- * search rather than a guessed extension id.
+ * starknetkit@3.4.3 (Xverse). Bitget and Fordefi have no published entry, so they link to a
+ * Chrome Web Store search rather than a guessed extension id.
  */
 export const KNOWN_WALLETS: KnownWallet[] = [
   {
@@ -123,6 +123,13 @@ export const KNOWN_WALLETS: KnownWallet[] = [
     id: "bitget",
     name: "Bitget Wallet",
     downloads: { chrome: "https://chromewebstore.google.com/search/Bitget%20Wallet" }
+  },
+  {
+    id: "fordefi",
+    name: "Fordefi",
+    note: "Institutional MPC wallet",
+    // No published get-starknet entry; Chrome Web Store search rather than a guessed extension id
+    downloads: { chrome: "https://chromewebstore.google.com/search/Fordefi" }
   }
 ];
 
