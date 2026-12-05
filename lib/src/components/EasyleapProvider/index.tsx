@@ -1,10 +1,10 @@
-import { mainnet, sepolia } from "@starknet-react/chains";
+import { mainnet, sepolia } from "@starknetfoundation/starknet-start-chains";
+import { voyager } from "@starknetfoundation/starknet-start-explorers";
+import { publicProvider } from "@starknetfoundation/starknet-start-providers";
 import {
-    publicProvider,
     StarknetConfig,
-    StarknetConfigProps,
-    voyager
-} from "@starknet-react/core";
+    StarknetConfigProps
+} from "@starknetfoundation/starknet-start-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import { mainnet as mainnetEVM, sepolia as sepoliaEVM } from "viem/chains";
@@ -23,7 +23,7 @@ import type { PrivyClientConfig } from "@privy-io/react-auth";
 import { Toaster } from "@lib/components/ui/toaster";
 import { AnalyticsProvider } from "@lib/contexts/AnalyticsContext";
 import { BridgeStarkzapContextProvider } from "@lib/contexts/BridgeStarkzapContext";
-import { SharedStateProvider } from "@lib/contexts/SharedState";
+import { SharedStateProvider, type SharedUiOptions } from "@lib/contexts/SharedState";
 import { GlobalTheme, ThemeProvider } from "@lib/contexts/ThemeContext";
 import { PrivyContextProvider } from "@lib/contexts/PrivyContext";
 import { readEnv } from "@lib/utils/env";
@@ -58,9 +58,7 @@ export interface EasyleapConfig {
     /**
      * UI feature flags. Defaults preserve existing behavior.
      */
-    ui?: {
-        enableEvmMode?: boolean;
-    };
+    ui?: SharedUiOptions;
     /**
      * Mixpanel project token for bridge analytics.
      * When provided, bridge lifecycle events are tracked automatically.
@@ -282,12 +280,8 @@ export function EasyleapProvider(
                             >
                                 <WagmiProvider config={wagmiConfig}>
                                     <StarknetConfig
-                                        chains={starknetConfig.chains || [mainnet]}
-                                        provider={starknetConfig.provider}
-                                        explorer={starknetConfig.explorer}
-                                        connectors={
-                                            starknetConfig?.connectors || []
-                                        }
+                                        {...starknetConfig}
+                                        chains={starknetConfig.chains ?? [mainnet]}
                                     >
                                         <AnalyticsProvider token={mixpanelToken}>
                                             {props.children}
