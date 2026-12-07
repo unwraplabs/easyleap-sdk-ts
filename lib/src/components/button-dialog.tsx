@@ -148,19 +148,10 @@ export const ButtonDialog: React.FC<ConnectButtonProps> = ({
     };
 
     // For the drawer's wallet tiles: no generic icon, so a wallet without one shows its initial
-    // Fordefi also injects as Argent X and reports Argent's icon; show its initial so the rows differ
-    const isFordefiWithArgentIcon = (walletId: string, iconUrl?: string) => {
-        if (walletId.toLowerCase() !== "fordefi" || !iconUrl || typeof window === "undefined")
-            return false;
-        const argent = (window as unknown as Record<string, { icon?: unknown } | undefined>)
-            .starknet_argentX;
-        return argent?.icon === iconUrl;
-    };
-
     const renderWalletIcon = (walletId: string, iconUrl?: string) =>
-        isFordefiWithArgentIcon(walletId, iconUrl)
-            ? null
-            : walletIconMap[walletId.toLowerCase()] || iconUrl
+        // Built-in icons win over injected ones: Fordefi also injects itself as Argent X, so an
+        // injected icon can't be trusted to match the wallet id
+        walletIconMap[walletId.toLowerCase()] || iconUrl
             ? getWalletIcon(walletId, iconUrl)
             : null;
 
